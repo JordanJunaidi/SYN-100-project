@@ -50,21 +50,21 @@ export default function RepFinder({ selected, onSelect }: Props) {
           Find your representative
         </h3>
         <p className="m-0 text-muted">
-          Enter your home address to see who represents you in Congress. Your
-          address is sent to the U.S. Census Bureau (and OpenStreetMap, if
+          Enter your city and state to see who represents you in Congress. Your
+          search is sent to the U.S. Census Bureau (and OpenStreetMap, if
           needed) to find your district, and is not saved.
         </p>
       </div>
 
       <form onSubmit={lookup} className="flex flex-wrap gap-3">
         <label htmlFor="rep-address" className="sr-only">
-          Home address
+          City and state
         </label>
         <input
           id="rep-address"
           type="text"
-          autoComplete="street-address"
-          placeholder="123 Main St, Springfield, IL 62701"
+          autoComplete="off"
+          placeholder="Springfield, IL"
           value={address}
           onChange={(e) => setAddress(e.target.value)}
           className="min-h-12 min-w-0 flex-[1_1_260px] rounded-full border border-sage-300 bg-cream px-5 text-base text-ink placeholder:text-muted focus:border-moss focus:outline-2 focus:outline-moss"
@@ -103,9 +103,9 @@ export default function RepFinder({ selected, onSelect }: Props) {
           <div className="flex flex-col gap-4">
             {result.partial ? (
               <p className="m-0 rounded-2xl bg-amber-soft px-5 py-3 text-bark">
-                Here are your {result.state} senators. Cities and ZIP codes can
-                cover more than one House district, so add your street address
-                (like &ldquo;123 Main St&rdquo;) to find your representative.
+                Here are your {result.state} senators. A city can cover more
+                than one House district, so we can&rsquo;t tell which House
+                member represents you from a city alone.
               </p>
             ) : (
               <p className="m-0 text-[15px] text-muted">

@@ -257,7 +257,7 @@ function notFound() {
   return Response.json(
     {
       error:
-        "We couldn't find that address. Try including the street number, city, state and ZIP code.",
+        "We couldn't find that place. Check the spelling and try including the state, like “Springfield, IL”.",
     },
     { status: 404 },
   );
@@ -267,7 +267,7 @@ export async function GET(request: Request) {
   const address = new URL(request.url).searchParams.get("address")?.trim();
   if (!address || address.length < 5 || address.length > 200) {
     return Response.json(
-      { error: "Enter your street address, city, state and ZIP code." },
+      { error: "Enter your city and state, like “Springfield, IL”." },
       { status: 400 },
     );
   }
