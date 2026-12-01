@@ -1,66 +1,28 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import RepFinder from "./RepFinder";
 
-const SIGN_OFF = `Sincerely,
+const LETTER = `Dear [Representative's Name],
+
+My name is [Your Name], and I'm a young adult concerned about the rapidly increasing AI data centers across the United States. AI can be a good thing, but we need to think about the negative impacts of the facilities housing this technology.
+
+Air and noise pollution are the most urgent concerns. AI data centers can contribute to air pollution by using fossil fuels or by using backup diesel generators. The emissions from these can make respiratory conditions such as asthma worse. Noise pollution from the equipment and generators can keep people up, increase stress, and make existing conditions worse. Low-income and already polluted communities are probably the most negatively impacted.
+
+I think we need to keep the environment and communities in mind when creating new technology. I would appreciate it if you would help create rules about the impact a data center would have, better air and noise pollution laws, report air and noise pollution, give the community an opportunity to voice their concerns, and consider the impact a data center would have before allowing a new data center to be built.
+
+Every community should be able to say no to technology that negatively impacts their community. As a young person, I think about the legacy the decision makers will leave the world for future generations. No one should be forced to suffer because of where they live or how much money they make.
+
+Thank you for taking the time to read this and I hope you will help create rules that prevent negatively impacting communities when advancing AI.
+
+Sincerely,
+
 [Your Name]
-[Your City/State]`;
-
-const LETTERS = [
-  {
-    label: "Local Official",
-    body: `Dear [Council Member / Commissioner Name],
-
-I live in [Your City] and am writing about data center development in our community. Data centers can bring diesel generator emissions, round-the-clock noise, heavy water use and new grid costs, yet current rules tend to review these hazards one at a time.
-
-Before any new data center permit is approved, I urge you to:
-• Require a full environmental impact assessment
-• Set strict noise limits and caps on fresh water use
-• Require public reporting of emissions, energy, water use and tax breaks
-• Pause new construction until these safeguards are in place
-
-Our community deserves a say in what gets built here. Thank you for your time.
-
-${SIGN_OFF}`,
-  },
-  {
-    label: "Utility Regulator",
-    body: `Dear Commissioners,
-
-I am a residential utility customer in [Your City] writing about the cost of new grid infrastructure for data centers. AI data centers need enormous amounts of electricity, and the substations and transmission lines built to serve them are often paid for by everyday ratepayers rather than the companies that need them.
-
-I urge the Commission to:
-• Protect residential customers from data center grid upgrade costs
-• Create commercial tariffs so large data centers pay for their own power infrastructure
-• Ensure fair compensation and public review when eminent domain is used for these projects
-
-Thank you for standing up for residential customers.
-
-${SIGN_OFF}`,
-  },
-  {
-    label: "Tech Company",
-    body: `Dear [Company Name] Leadership,
-
-As a user of your products, I am concerned about how your data centers affect nearby communities, including air pollution from backup diesel generators, water drawn for cooling, and constant noise and light.
-
-I ask that you:
-• Publicly report Water Usage Effectiveness and Power Usage Effectiveness for every facility
-• Commit to 24/7 carbon-free energy instead of relying on carbon offsets
-• Invest in water-saving cooling and filtration
-• Site new facilities away from homes and sensitive habitats, and sign community benefit agreements where you build
-
-I will choose providers that take these steps.
-
-${SIGN_OFF}`,
-  },
-];
-
-const RECIPIENTS = LETTERS.map((l) => l.label);
+[City, State]`;
 
 export default function LetterBuilder() {
-  const [current, setCurrent] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [recipient, setRecipient] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -69,8 +31,9 @@ export default function LetterBuilder() {
     };
   }, []);
 
-  const recipient = RECIPIENTS[current];
-  const letter = LETTERS[current].body;
+  const letter = recipient
+    ? LETTER.replace("[Representative's Name]", recipient)
+    : LETTER;
 
   async function copy() {
     try {
@@ -84,35 +47,14 @@ export default function LetterBuilder() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <div
-        role="group"
-        aria-label="Choose a recipient type"
-        className="flex flex-wrap gap-2 self-center rounded-full bg-white p-1.5 shadow-[0_2px_8px_rgba(30,68,51,0.06)]"
-      >
-        {RECIPIENTS.map((label, i) => {
-          const selected = i === current;
-          return (
-            <button
-              key={label}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => {
-                setCurrent(i);
-                setCopied(false);
-              }}
-              className={`min-h-11 cursor-pointer rounded-full px-[22px] text-base ${
-                selected
-                  ? "bg-forest font-semibold text-cream"
-                  : "bg-transparent font-medium text-forest"
-              }`}
-            >
-              {label}
-            </button>
-          );
-        })}
-      </div>
-
+    <div className="flex flex-col gap-6">
+      <RepFinder
+        selected={recipient}
+        onSelect={(o) => {
+          setRecipient(o.salutation);
+          setCopied(false);
+        }}
+      />
       <div className="overflow-hidden rounded-3xl border border-line bg-white shadow-[0_8px_30px_rgba(30,68,51,0.10)]">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-mist px-7 py-[18px]">
           <span className="flex items-center gap-2.5 font-semibold text-forest">
@@ -130,7 +72,7 @@ export default function LetterBuilder() {
               <rect x="3" y="5" width="18" height="14" rx="2" />
               <path d="m3 7 9 6 9-6" />
             </svg>
-            Letter to a {recipient}
+            Letter to {recipient ?? "Your Representative"}
           </span>
           <button
             type="button"

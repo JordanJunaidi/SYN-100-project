@@ -1,10 +1,14 @@
 import type { ReactNode } from "react";
 import LetterBuilder from "./components/LetterBuilder";
+import {
+  NeighborhoodArt,
+  PowerLinesArt,
+  WildlifeArt,
+} from "./components/AffectedArt";
 
 const PROJECT_NAME = "The Hidden Cost of AI";
 
 const NAV_LINKS = [
-  { href: "#explainer", label: "Data Centers" },
   { href: "#impact", label: "Impact" },
   { href: "#perspective", label: "Perspective" },
   { href: "#affected", label: "Who's Affected" },
@@ -52,9 +56,7 @@ const LeafPath = (
 );
 
 const BoltPath = <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" />;
-const DropPath = (
-  <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" />
-);
+const DropPath = <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" />;
 const SoundPath = (
   <>
     <path d="M11 5 6 9H3v6h3l5 4z" />
@@ -100,7 +102,8 @@ const SOURCES: Source[] = [
   },
   {
     id: "src-nationshealth",
-    citation: "The Nation’s Health, vol. 56, no. 6. American Public Health Association.",
+    citation:
+      "The Nation’s Health, vol. 56, no. 6. American Public Health Association.",
     url: "https://www.thenationshealth.org/content/56/6/1.1",
   },
   {
@@ -113,6 +116,7 @@ const SOURCES: Source[] = [
     id: "src-mytton",
     citation:
       "Mytton, David. “Data Centre Water Consumption.” npj Clean Water, vol. 4, no. 1, 2021, p. 11. (Cited in Tao & Gao.)",
+    url: "https://doi.org/10.1038/s41545-021-00101-w",
   },
   {
     // TODO: replace [Article title] with the page's real title
@@ -125,6 +129,12 @@ const SOURCES: Source[] = [
     id: "src-ehs-local",
     citation: "Environmental Health Sciences (EHS). [Article title].",
     url: "https://ehsciences.org/recommendations-for-local-governments-regarding-data-centers/",
+  },
+  {
+    id: "src-ucs",
+    citation:
+      "Union of Concerned Scientists. “New UCS Analysis Reveals Billions of Dollars in Unreported Data Center Costs Passed onto PJM Customers.” 2025.",
+    url: "https://www.ucs.org/about/news/billions-dollars-unreported-data-center-costs-pjm",
   },
   {
     id: "src-liu",
@@ -142,29 +152,52 @@ const SOURCES: Source[] = [
 
 /* ---------- Content ---------- */
 
-const STEPS: { title: string; caption: string; icon: ReactNode }[] = [
+const IMPACTS: {
+  title: string;
+  caption: string;
+  stat: string;
+  statNote: string;
+  sourceId: string;
+  icon: ReactNode;
+}[] = [
   {
-    title: "It runs on huge amounts of power",
+    title: "It uses huge amounts of electricity",
     caption:
-      "When that electricity comes from fossil fuels, or backup diesel generators run during outages and tests, it releases nitrogen oxides and fine particulate matter.",
+      "Fossil fuel power plants and backup diesel generators that supply data centers release nitrogen oxides and fine particulate matter.",
+    stat: "~1,300",
+    statNote:
+      "deaths a year could be linked to U.S. data center air pollution by 2030, according to one estimate.",
+    sourceId: "src-tao-gao",
     icon: BoltPath,
   },
   {
-    title: "It uses water to stay cool",
+    title: "It uses lots of water to stay cool",
     caption:
-      "Large AI data centers can use millions of gallons of water a day for cooling, often from the same supply that serves local homes.",
+      "A large data center can use millions of gallons of water a day for cooling, which often comes from the same supply that serves local homes.",
+    stat: "57%",
+    statNote:
+      "of the water used by one major operator, Digital Realty, came from drinking-water sources in 2019.",
+    sourceId: "src-mytton",
     icon: DropPath,
   },
   {
-    title: "It never goes quiet",
+    title: "It's loud",
     caption:
-      "Cooling fans, HVAC units and generators run around the clock, with a constant low hum and bright security lighting all night.",
+      "Cooling fans and HVAC units create a constant low hum, backup generators add noise during tests and outages, and bright lights stay on all night.",
+    stat: "24/7",
+    statNote:
+      "noise, even within legal limits, can cause poor sleep, stress and high blood pressure.",
+    sourceId: "src-nationshealth",
     icon: SoundPath,
   },
   {
     title: "It reshapes the grid",
     caption:
       "New substations and transmission lines are built to feed it, often paid for by residents and sometimes on land taken through eminent domain.",
+    stat: "$4.3 billion",
+    statNote:
+      "in data center grid connection costs approved in seven states in 2024, mostly passed to local customers.",
+    sourceId: "src-ucs",
     icon: (
       <>
         <path d="M12 2 7 22M12 2l5 20" />
@@ -174,53 +207,10 @@ const STEPS: { title: string; caption: string; icon: ReactNode }[] = [
   },
 ];
 
-const IMPACTS: {
-  category: string;
-  stat: string;
-  body: string;
-  icon: ReactNode;
-  sourceId?: string;
-}[] = [
-  {
-    category: "Air quality",
-    stat: "~1,300",
-    body: "deaths a year could be linked to U.S. data center air pollution by 2030, through illnesses like asthma and heart disease.",
-    icon: (
-      <path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z" />
-    ),
-    sourceId: "src-tao-gao",
-  },
-  {
-    category: "Water",
-    stat: "Up to 57%",
-    body: "of the water data centers use for cooling comes from drinking-water sources in some areas, straining supply in already stressed regions.",
-    icon: DropPath,
-    sourceId: "src-mytton",
-  },
-  {
-    category: "Noise & light",
-    stat: "24/7",
-    body: "Fans and generators never stop. Even noise within legal limits can cause poor sleep, stress and high blood pressure.",
-    icon: SoundPath,
-    sourceId: "src-nationshealth",
-  },
-  {
-    category: "Neighbors",
-    stat: "4 million",
-    body: "people live within one mile of the 550 EPA-permitted data centers studied by EDGI.",
-    icon: (
-      <>
-        <path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z" />
-        <circle cx="12" cy="10" r="2.5" />
-      </>
-    ),
-    sourceId: "src-edgi",
-  },
-];
-
 const STUDY_STATS = [
   { value: "550", label: "EPA-permitted data centers studied" },
   { value: "~10%", label: "of all U.S. data centers" },
+  { value: "4 million", label: "people living within one mile of them" },
   { value: "3 of 3", label: "pollutants measured above the national median" },
 ];
 
@@ -234,45 +224,25 @@ const STUDY_FINDINGS = [
 const AFFECTED: {
   name: string;
   description: string;
-  alt: string;
-  tone: string;
-  icon: ReactNode;
+  art: ReactNode;
 }[] = [
   {
     name: "Communities of color & low-income neighborhoods",
     description:
       "Data centers are often built where people already carry more industrial air and water pollution. Nearby communities of color breathe dirtier air than the typical U.S. community.",
-    alt: "Image placeholder: a neighborhood near a data center",
-    tone: "bg-sage-200 text-forest",
-    icon: (
-      <>
-        <path d="M3 11 12 4l9 7" />
-        <path d="M5 10v10h14V10" />
-        <path d="M10 20v-5h4v5" />
-      </>
-    ),
+    art: <NeighborhoodArt />,
   },
   {
     name: "Ratepayers & landowners",
     description:
       "Grid upgrades for AI are often paid for by residents, not the companies. Utilities and developers have used eminent domain to take land, and owners are rarely paid fairly.",
-    alt: "Image placeholder: power lines crossing private land",
-    tone: "bg-sand text-bark",
-    icon: BoltPath,
+    art: <PowerLinesArt />,
   },
   {
     name: "Neighbors & wildlife",
     description:
       "Round-the-clock noise disrupts sleep and raises stress. Nighttime security lighting affects nearby homes and wildlife that rely on darkness to migrate, feed or reproduce.",
-    alt: "Image placeholder: wildlife habitat near a lit data center campus",
-    tone: "bg-sage-300 text-forest",
-    icon: (
-      <>
-        <path d="M12 21v-9" />
-        <path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6z" />
-        <path d="M12 10c0-3 2-5 6-5 0 3-2 5-6 5z" />
-      </>
-    ),
+    art: <WildlifeArt />,
   },
 ];
 
@@ -313,8 +283,6 @@ const TIPS = [
   "Keep AI prompts short: a 30% shorter query uses about 25% less water.",
 ];
 
-const TEAM = Array.from({ length: 5 }, () => "[Name]");
-
 /* ---------- Page ---------- */
 
 export default function Home() {
@@ -350,18 +318,16 @@ export default function Home() {
       {/* 1. HERO */}
       <header id="top" className="relative overflow-hidden bg-sage">
         <div className="rise relative z-[1] mx-auto flex max-w-[860px] flex-col items-center gap-6 px-6 pt-[120px] pb-[260px] text-center">
-          <span className="rounded-full bg-cream px-3.5 py-1.5 text-sm font-semibold tracking-[0.08em] text-moss uppercase">
-            SYN 100 Class Project
-          </span>
           <h1 className="m-0 font-display text-[clamp(40px,6vw,68px)] leading-[1.08] font-extrabold text-forest">
             The Hidden Cost of AI
           </h1>
           <p className="m-0 max-w-[640px] text-[21px] text-body">
-            Exploring how each of your prompts affects our environment
+            How AI data centers affect the health, water and wallets of nearby
+            communities, and what we can do about it
           </p>
           <div className="mt-2 flex flex-wrap justify-center gap-3.5">
             <a
-              href="#explainer"
+              href="#impact"
               className="inline-flex min-h-[52px] items-center rounded-full bg-amber px-7 font-semibold text-ink-dark no-underline shadow-[0_4px_14px_rgba(226,162,59,0.35)] hover:bg-amber-dark hover:text-ink-dark"
             >
               Read More
@@ -377,39 +343,47 @@ export default function Home() {
         <HeroLandscape />
       </header>
 
-      {/* 2. WHAT A DATA CENTER BRINGS */}
+      {/* 2. WHAT A DATA CENTER BRINGS & ITS IMPACT */}
       <section
-        id="explainer"
-        aria-labelledby="explainer-h"
+        id="impact"
+        aria-labelledby="impact-h"
         className="px-6 py-[100px]"
       >
         <div className="mx-auto flex max-w-[1200px] flex-col gap-12">
           <SectionHeader
-            id="explainer-h"
-            eyebrow="The basics"
+            id="impact-h"
+            eyebrow="The impact"
             title="What a data center brings to a neighborhood"
+            intro="Current rules look at a few hazards one at a time. The communities next door live with all of them at once."
           />
-          <ol className="m-0 flex list-none flex-wrap gap-6 p-0">
-            {STEPS.map((step, i) => (
+          <ul className="m-0 flex list-none flex-wrap gap-6 p-0">
+            {IMPACTS.map((item) => (
               <li
-                key={step.title}
-                className="card flex flex-[1_1_230px] flex-col gap-3.5 px-7 py-8"
+                key={item.title}
+                className="card flex flex-[1_1_400px] flex-col gap-3.5 px-7 py-8"
               >
-                <div className="flex items-center justify-between">
-                  <span className="flex size-14 items-center justify-center rounded-2xl bg-sage text-forest">
-                    <Icon size={28}>{step.icon}</Icon>
-                  </span>
-                  <span className="font-display text-[32px] font-extrabold text-sage-200">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
+                <span className="flex size-14 items-center justify-center rounded-2xl bg-sage text-forest">
+                  <Icon size={28}>{item.icon}</Icon>
+                </span>
                 <h3 className="m-0 font-display text-[21px] font-bold text-forest">
-                  {step.title}
+                  {item.title}
                 </h3>
-                <p className="m-0 text-muted">{step.caption}</p>
+                <p className="m-0 grow text-muted">{item.caption}</p>
+                <div className="flex flex-col gap-1 border-t border-sage pt-4">
+                  <p className="m-0 font-display text-[44px] leading-[1.1] font-extrabold text-rust">
+                    {item.stat}
+                  </p>
+                  <p className="m-0 text-muted">{item.statNote}</p>
+                </div>
+                <a
+                  href={`#${item.sourceId}`}
+                  className="text-[15px] font-medium"
+                >
+                  View source
+                </a>
               </li>
             ))}
-          </ol>
+          </ul>
           <aside className="flex flex-wrap items-center gap-6 rounded-3xl bg-forest px-10 py-9 text-cream">
             <span className="flex size-16 flex-none items-center justify-center rounded-[18px] bg-moss text-amber">
               <Icon size={32}>
@@ -426,7 +400,7 @@ export default function Home() {
               </blockquote>
               <figcaption className="text-base text-sage-200">
                 <a href="#src-ehs" className="text-sage-200 hover:text-cream">
-                  EHS
+                  Environmental Health Sciences
                 </a>
               </figcaption>
             </figure>
@@ -434,49 +408,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. HEALTH & ENVIRONMENTAL IMPACT */}
-      <section
-        id="impact"
-        aria-labelledby="impact-h"
-        className="bg-sage px-6 py-[100px]"
-      >
-        <div className="mx-auto flex max-w-[1200px] flex-col gap-12">
-          <SectionHeader
-            id="impact-h"
-            eyebrow="The impact"
-            title="The health costs add up"
-            intro="Current rules look at a few hazards one at a time. The communities next door live with all of them at once."
-          />
-          <div className="flex flex-wrap gap-6">
-            {IMPACTS.map((item) => (
-              <article
-                key={item.category}
-                className="card flex flex-[1_1_250px] flex-col gap-3 px-7 py-8"
-              >
-                <span className="flex size-14 items-center justify-center rounded-2xl bg-amber-soft text-rust">
-                  <Icon size={28}>{item.icon}</Icon>
-                </span>
-                <h3 className="label mt-2 mb-0">{item.category}</h3>
-                <p className="m-0 font-display text-[44px] leading-[1.1] font-extrabold text-rust">
-                  {item.stat}
-                </p>
-                <p className="m-0 grow text-muted">{item.body}</p>
-                {item.sourceId && (
-                  <a href={`#${item.sourceId}`} className="text-[15px] font-medium">
-                    View source
-                  </a>
-                )}
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 4. A CLOSER LOOK */}
       <section
         id="perspective"
         aria-labelledby="perspective-h"
-        className="px-6 py-[100px]"
+        className="bg-sage px-6 py-[100px]"
       >
         <div className="mx-auto flex max-w-[1000px] flex-col gap-10">
           <SectionHeader
@@ -490,7 +426,7 @@ export default function Home() {
               {STUDY_STATS.map((s) => (
                 <div
                   key={s.label}
-                  className="flex flex-[1_1_200px] flex-col gap-1 rounded-2xl bg-mist px-6 py-5"
+                  className="flex flex-[1_1_300px] flex-col gap-1 rounded-2xl bg-mist px-6 py-5"
                 >
                   <dt className="order-2 text-base text-muted">{s.label}</dt>
                   <dd className="order-1 m-0 font-display text-[40px] leading-[1.1] font-extrabold text-forest">
@@ -525,7 +461,7 @@ export default function Home() {
       <section
         id="affected"
         aria-labelledby="affected-h"
-        className="bg-sage px-6 py-[100px]"
+        className="px-6 py-[100px]"
       >
         <div className="mx-auto flex max-w-[1200px] flex-col gap-12">
           <SectionHeader
@@ -539,16 +475,7 @@ export default function Home() {
                 key={group.name}
                 className="card flex flex-[1_1_300px] flex-col overflow-hidden"
               >
-                <div
-                  role="img"
-                  aria-label={group.alt}
-                  className={`flex h-[190px] flex-col items-center justify-center gap-2 text-[15px] font-medium ${group.tone}`}
-                >
-                  <Icon size={36} strokeWidth={1.6}>
-                    {group.icon}
-                  </Icon>
-                  [Image placeholder]
-                </div>
+                {group.art}
                 <div className="flex flex-col gap-2.5 p-7">
                   <h3 className="m-0 font-display text-[22px] font-bold text-forest">
                     {group.name}
@@ -565,7 +492,7 @@ export default function Home() {
       <section
         id="solutions"
         aria-labelledby="solutions-h"
-        className="px-6 py-[100px]"
+        className="bg-sage px-6 py-[100px]"
       >
         <div className="mx-auto flex max-w-[1200px] flex-col gap-12">
           <SectionHeader
@@ -639,7 +566,10 @@ export default function Home() {
                     {c.title}
                   </h4>
                   <p className="m-0 grow text-muted">{c.body}</p>
-                  <a href={`#${c.sourceId}`} className="text-[15px] font-medium">
+                  <a
+                    href={`#${c.sourceId}`}
+                    className="text-[15px] font-medium"
+                  >
                     View source
                   </a>
                 </article>
@@ -653,14 +583,14 @@ export default function Home() {
       <section
         id="action"
         aria-labelledby="action-h"
-        className="bg-sage px-6 py-[100px]"
+        className="px-6 py-[100px]"
       >
         <div className="mx-auto flex max-w-[900px] flex-col gap-9">
           <SectionHeader
             id="action-h"
             eyebrow="Take action"
             title="Make your voice heard"
-            intro="Decisions about data centers happen at local hearings, utility commissions and shareholder meetings. Pick who you want to reach, copy the letter, and make it your own."
+            intro="Decisions about data centers happen at local hearings, utility commissions and shareholder meetings. Copy the letter below, fill in the blanks, and make it your own."
           />
           <LetterBuilder />
           <div className="flex flex-wrap items-stretch gap-6">
@@ -674,7 +604,7 @@ export default function Home() {
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-4-4" />
               </Icon>
-              Find your elected officials
+              Find your state &amp; local officials
             </a>
             <div className="flex flex-[2_1_380px] flex-col gap-2.5 rounded-[20px] bg-white px-7 py-6">
               <h3 className="label m-0">More ways to help</h3>
@@ -688,11 +618,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 8. SOURCES & ABOUT */}
+      {/* 8. SOURCES */}
       <section
         id="sources"
         aria-labelledby="sources-h"
-        className="px-6 py-[100px]"
+        className="bg-sage px-6 py-[100px]"
       >
         <div className="mx-auto flex max-w-[1200px] flex-wrap gap-12">
           <div className="flex flex-[3_1_460px] flex-col gap-5">
@@ -722,28 +652,6 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-          </div>
-          <div className="flex flex-[2_1_340px] flex-col gap-[18px] rounded-3xl bg-white p-9 shadow-[0_4px_16px_rgba(30,68,51,0.07)]">
-            <h2 className="m-0 font-display text-[26px] font-extrabold text-forest">
-              About this project
-            </h2>
-            <p className="m-0 text-muted">
-              {PROJECT_NAME} is a SYN 100 class project on how AI data centers
-              affect the health, water and wallets of the communities around
-              them, and what people can do to change it.
-            </p>
-            <h3 className="label mt-2 mb-0">Team</h3>
-            <ul className="m-0 flex list-none flex-wrap gap-2.5 p-0">
-              {TEAM.map((name, i) => (
-                <li
-                  key={i}
-                  className="flex items-center gap-2.5 rounded-full bg-sage py-1.5 pr-4 pl-1.5 text-base text-forest"
-                >
-                  <span className="size-8 rounded-full bg-sage-400" />
-                  {name}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </section>
