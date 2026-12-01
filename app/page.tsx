@@ -119,15 +119,15 @@ const SOURCES: Source[] = [
     url: "https://doi.org/10.1038/s41545-021-00101-w",
   },
   {
-    // TODO: replace [Article title] with the page's real title
     id: "src-ehs",
-    citation: "Environmental Health Sciences (EHS). [Article title].",
+    citation:
+      "Environmental Health Sciences (EHS). “AI Data Center Health Impacts.”",
     url: "https://ehsciences.org/ai-data-center-health-impacts/",
   },
   {
-    // TODO: replace [Article title] with the page's real title
     id: "src-ehs-local",
-    citation: "Environmental Health Sciences (EHS). [Article title].",
+    citation:
+      "Environmental Health Sciences (EHS). “Recommendations for Local Governments Regarding Data Centers.”",
     url: "https://ehsciences.org/recommendations-for-local-governments-regarding-data-centers/",
   },
   {
